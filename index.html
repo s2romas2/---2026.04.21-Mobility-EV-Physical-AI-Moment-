@@ -1,0 +1,481 @@
+
+<h2 class="sr-only">유진투자증권 현대차 Physical AI Moment 리포트 요약 대시보드</h2>
+
+<style>
+  .rpt { font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; padding: 0 0 2rem; }
+  .rpt-header { background: #1a1f2e; color: #fff; padding: 1.5rem 1.5rem 1.2rem; border-radius: var(--border-radius-lg); margin-bottom: 1.5rem; }
+  .rpt-badge { display: inline-block; background: #c47a1e; color: #fff7e0; font-size: 11px; padding: 3px 10px; border-radius: 4px; letter-spacing: 0.05em; margin-bottom: 0.6rem; font-weight: 500; }
+  .rpt-title { font-size: 20px; font-weight: 500; margin: 0 0 0.3rem; color: #fff; }
+  .rpt-sub { font-size: 13px; color: #8b9ab5; margin: 0; }
+  .ch-label { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 6px; }
+  .ch-num { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; background: #c47a1e; color: #fff; border-radius: 50%; font-size: 10px; font-weight: 500; }
+  .ch-heading { font-size: 17px; font-weight: 500; color: var(--color-text-primary); margin: 0 0 1rem; border-bottom: 1.5px solid #c47a1e; padding-bottom: 0.5rem; }
+  .section { margin-bottom: 2rem; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1rem; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 1rem; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 1rem; }
+  .card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.1rem; }
+  .mcard { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 0.85rem 1rem; text-align: center; }
+  .mcard-label { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 4px; }
+  .mcard-value { font-size: 20px; font-weight: 500; color: var(--color-text-primary); }
+  .mcard-sub { font-size: 11px; color: var(--color-text-secondary); margin-top: 2px; }
+  .arrow-up { color: #2a7a3b; font-size: 11px; }
+  .arrow-down { color: #a32d2d; font-size: 11px; }
+  .insight-box { background: var(--color-background-secondary); border-left: 3px solid #c47a1e; border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0; padding: 0.8rem 1rem; margin-top: 1rem; font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; }
+  .insight-box strong { color: var(--color-text-primary); font-weight: 500; }
+  .insight-label { font-size: 11px; font-weight: 500; color: #c47a1e; margin-bottom: 4px; }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .tbl th { background: var(--color-background-secondary); color: var(--color-text-secondary); font-weight: 500; padding: 8px 10px; text-align: left; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .tbl td { padding: 7px 10px; border-bottom: 0.5px solid var(--color-border-tertiary); color: var(--color-text-primary); vertical-align: top; line-height: 1.4; }
+  .tbl tr:last-child td { border-bottom: none; }
+  .tbl .hilite { background: #fdf5e6; }
+  .buy-badge { display: inline-block; background: #e1f5ee; color: #0f6e56; font-size: 11px; padding: 2px 8px; border-radius: 4px; font-weight: 500; }
+  .tp-badge { display: inline-block; background: #faeeda; color: #854f0b; font-size: 11px; padding: 2px 8px; border-radius: 4px; font-weight: 500; }
+  .tag-orange { display: inline-block; background: #faeeda; color: #854f0b; font-size: 10px; padding: 1px 6px; border-radius: 3px; }
+  .tag-blue { display: inline-block; background: #e6f1fb; color: #185fa5; font-size: 10px; padding: 1px 6px; border-radius: 3px; }
+  .tag-green { display: inline-block; background: #eaf3de; color: #3b6d11; font-size: 10px; padding: 1px 6px; border-radius: 3px; }
+  .timeline { display: flex; gap: 0; margin: 0.8rem 0; }
+  .tl-item { flex: 1; text-align: center; position: relative; }
+  .tl-dot { width: 12px; height: 12px; border-radius: 50%; background: #c47a1e; margin: 0 auto 4px; }
+  .tl-dot.gray { background: var(--color-border-tertiary); }
+  .tl-line { height: 2px; background: #c47a1e; margin: 5px 0 0; }
+  .tl-line.gray { background: var(--color-border-tertiary); }
+  .tl-year { font-size: 12px; font-weight: 500; color: var(--color-text-primary); }
+  .tl-desc { font-size: 10px; color: var(--color-text-secondary); margin-top: 3px; line-height: 1.3; }
+  .bar-wrap { margin: 0.5rem 0; }
+  .bar-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--color-text-secondary); margin-bottom: 3px; }
+  .bar-bg { background: var(--color-background-secondary); border-radius: 3px; height: 10px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 3px; }
+  .divider { border: none; border-top: 0.5px solid var(--color-border-tertiary); margin: 1.5rem 0; }
+  .stock-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stock-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem; }
+  .stock-name { font-size: 15px; font-weight: 500; color: var(--color-text-primary); }
+  .stock-code { font-size: 11px; color: var(--color-text-secondary); }
+  .stock-tp { font-size: 18px; font-weight: 500; color: #c47a1e; }
+  .stock-pts { font-size: 12px; color: var(--color-text-secondary); margin-top: 6px; line-height: 1.5; }
+  .legend-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; font-size: 12px; color: var(--color-text-secondary); }
+  .legend-dot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; margin-right: 4px; }
+</style>
+
+<div class="rpt">
+
+<div class="rpt-header">
+  <div class="rpt-badge">유진투자증권 · 2026.04.21</div>
+  <div class="rpt-title">Physical AI Moment: 현대차가 증명할 모빌리티 혁신</div>
+  <div class="rpt-sub">Mobility/EV 이재일 애널리스트 · 리포트 핵심 요약</div>
+</div>
+
+<div class="section">
+  <div class="ch-label"><span class="ch-num">1</span> AI + 모빌리티 혁명</div>
+  <div class="ch-heading">자동차 산업의 수익 구조, 하드웨어에서 소프트웨어로</div>
+
+  <div class="grid2">
+    <div class="card">
+      <div style="font-size: 13px; font-weight: 500; color: var(--color-text-secondary); margin-bottom: 0.7rem;">과거 수익 구조</div>
+      <div class="legend-row">
+        <span><span class="legend-dot" style="background:#1a1f2e;"></span>신차 판매 75%</span>
+        <span><span class="legend-dot" style="background:#5f5e5a;"></span>A/S 15%</span>
+        <span><span class="legend-dot" style="background:#b4b2a9;"></span>S/W·금융 10%</span>
+      </div>
+      <div style="position: relative; height: 160px;"><canvas id="pie1" role="img" aria-label="과거 수익 구조 파이 차트">신차 75%, AS 15%, SW 10%</canvas></div>
+    </div>
+    <div class="card">
+      <div style="font-size: 13px; font-weight: 500; color: var(--color-text-secondary); margin-bottom: 0.7rem;">미래 수익 구조 (AI 전환 후)</div>
+      <div class="legend-row">
+        <span><span class="legend-dot" style="background:#1a1f2e;"></span>신차 45%</span>
+        <span><span class="legend-dot" style="background:#c47a1e;"></span>S/W·AI 35%</span>
+        <span><span class="legend-dot" style="background:#ef9f27;"></span>MaaS 15%</span>
+        <span><span class="legend-dot" style="background:#b4b2a9;"></span>A/S 5%</span>
+      </div>
+      <div style="position: relative; height: 160px;"><canvas id="pie2" role="img" aria-label="미래 수익 구조 파이 차트">신차 45%, SW 35%, MaaS 15%, AS 5%</canvas></div>
+    </div>
+  </div>
+
+  <div class="grid3">
+    <div class="mcard">
+      <div class="mcard-label">AI S/W 구독 영업이익률</div>
+      <div class="mcard-value">40%<span style="font-size: 14px;">+</span></div>
+      <div class="mcard-sub">vs. H/W 마진 5~10%</div>
+    </div>
+    <div class="mcard">
+      <div class="mcard-label">Tesla FSD 북미 채택률</div>
+      <div class="mcard-value">30%</div>
+      <div class="mcard-sub">누적판매 기준 12.3%</div>
+    </div>
+    <div class="mcard">
+      <div class="mcard-label">현대차 BlueLink 가입자</div>
+      <div class="mcard-value">1,300만</div>
+      <div class="mcard-sub">유료 전환율 40%</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom: 1rem;">
+    <div style="font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 0.8rem;">CODA E/E 아키텍처 도입 효과 (기존 vs SDV)</div>
+    <div class="bar-wrap">
+      <div class="bar-label"><span>전장 부품 수</span><span>107 → 57 <span class="arrow-down">▼47%</span></span></div>
+      <div class="bar-bg"><div class="bar-fill" style="width: 53%; background: #c47a1e;"></div></div>
+    </div>
+    <div class="bar-wrap">
+      <div class="bar-label"><span>ECU 수</span><span>48 → 16 <span class="arrow-down">▼67%</span></span></div>
+      <div class="bar-bg"><div class="bar-fill" style="width: 33%; background: #c47a1e;"></div></div>
+    </div>
+    <div class="bar-wrap">
+      <div class="bar-label"><span>와이어링 하네스</span><span>1,888 → 1,344 <span class="arrow-down">▼28%</span></span></div>
+      <div class="bar-bg"><div class="bar-fill" style="width: 71%; background: #ef9f27;"></div></div>
+    </div>
+    <div style="font-size: 11px; color: var(--color-text-secondary); margin-top: 8px;">* 막대 = SDV 잔존 비율 (짧을수록 감소 폭이 큼)</div>
+  </div>
+
+  <div class="card" style="margin-bottom: 1rem;">
+    <div style="font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 0.8rem;">현대차 SDV 로드맵</div>
+    <div style="display: flex; align-items: center; gap: 0; position: relative;">
+      <div style="flex:1; text-align:center; padding: 8px 4px;">
+        <div style="font-size: 13px; font-weight: 500; color: #c47a1e;">2026 하반기</div>
+        <div style="font-size: 11px; color: var(--color-text-secondary); margin-top: 3px;">SDV 페이스카 공개<br>(EV 확대 전개)</div>
+      </div>
+      <div style="font-size: 16px; color: var(--color-border-tertiary);">→</div>
+      <div style="flex:1; text-align:center; padding: 8px 4px;">
+        <div style="font-size: 13px; font-weight: 500; color: #c47a1e;">2027 2Q</div>
+        <div style="font-size: 11px; color: var(--color-text-secondary); margin-top: 3px;">Pleos Connect<br>AAOS 앱마켓</div>
+      </div>
+      <div style="font-size: 16px; color: var(--color-border-tertiary);">→</div>
+      <div style="flex:1; text-align:center; padding: 8px 4px;">
+        <div style="font-size: 13px; font-weight: 500; color: var(--color-text-primary);">2028~</div>
+        <div style="font-size: 11px; color: var(--color-text-secondary); margin-top: 3px;">Full Stack SDV<br>전 차종 양산 전개</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="insight-box">
+    <div class="insight-label">💡 일반 투자자를 위한 쉬운 설명</div>
+    지금까지 자동차는 <strong>'팔면 끝'</strong>이었습니다. 앞으로는 차를 팔고 나서도 <strong>매달 구독료</strong>가 들어옵니다. 테슬라 FSD처럼 자율주행 소프트웨어를 월 9.9달러에 파는 것처럼요. 소프트웨어 수익률은 하드웨어(5~10%)보다 훨씬 높은 40% 이상입니다. 현대차는 2026년 하반기 '스마트카(SDV)'를 처음 선보이며 이 시장에 본격 진입합니다. 마치 삼성이 피처폰에서 스마트폰으로 전환한 것과 비슷한 변화입니다.
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section">
+  <div class="ch-label"><span class="ch-num">2</span> 로보틱스 생산성 혁명</div>
+  <div class="ch-heading">휴머노이드 로봇, 공장을 바꾼다</div>
+
+  <div class="grid2">
+    <div class="mcard">
+      <div class="mcard-label">인간 연간 노동 가능 시간</div>
+      <div class="mcard-value">1,874h</div>
+      <div class="mcard-sub">연차·병가·법정 휴식 제외 (한국 기준)</div>
+    </div>
+    <div class="mcard">
+      <div class="mcard-label">휴머노이드 로봇 (2교대)</div>
+      <div class="mcard-value" style="color: #c47a1e;">4,380h</div>
+      <div class="mcard-sub">인간 대비 <strong style="color: #c47a1e;">2.3배</strong></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom: 1rem; overflow-x: auto;">
+    <div style="font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 0.8rem;">주요 휴머노이드 로봇 비교</div>
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>로봇</th>
+          <th>회사</th>
+          <th>핵심 AI</th>
+          <th>활용</th>
+          <th>특징</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="hilite">
+          <td><strong>Atlas</strong></td>
+          <td><span class="tag-orange">현대차·BD</span></td>
+          <td>Gemini (구글 딥마인드)</td>
+          <td>HMGMA 공장 투입 (2028)</td>
+          <td>56 DoF, 50kg 하중</td>
+        </tr>
+        <tr>
+          <td><strong>Optimus 3</strong></td>
+          <td><span class="tag-blue">Tesla</span></td>
+          <td>FSD (E2E)</td>
+          <td>프리몬트 공장 파일럿</td>
+          <td>SW 완성도 최고</td>
+        </tr>
+        <tr>
+          <td><strong>Figure 02</strong></td>
+          <td>Figure AI</td>
+          <td>Helix (VLA)</td>
+          <td>BMW 스파르탄버그 투입</td>
+          <td>3만대 생산 참여 완료</td>
+        </tr>
+        <tr>
+          <td><strong>H2</strong></td>
+          <td>Unitree</td>
+          <td>-</td>
+          <td>연구·교육·산업</td>
+          <td>~$4,000, 글로벌 1위 출하</td>
+        </tr>
+        <tr>
+          <td><strong>MOZ</strong></td>
+          <td>CATL</td>
+          <td>Spirit AI (외주)</td>
+          <td>배터리팩 공장 EOL 검사</td>
+          <td>플러그 체결 99% 성공률</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card" style="margin-bottom: 1rem;">
+    <div style="font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 0.8rem;">현대차 RMAC 타임라인</div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;">
+      <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px; border-top: 3px solid #c47a1e;">
+        <div style="font-size: 12px; font-weight: 500; color: #c47a1e;">2026~2028</div>
+        <div style="font-size: 11px; font-weight: 500; color: var(--color-text-primary); margin: 4px 0 2px;">PoC / 양산 준비</div>
+        <div style="font-size: 10px; color: var(--color-text-secondary);">RMAC 개소·학습환경 구축<br>공정 시뮬레이션 테스트</div>
+      </div>
+      <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px; border-top: 3px solid #185fa5;">
+        <div style="font-size: 12px; font-weight: 500; color: #185fa5;">2028~2030</div>
+        <div style="font-size: 11px; font-weight: 500; color: var(--color-text-primary); margin: 4px 0 2px;">공장 투입</div>
+        <div style="font-size: 10px; color: var(--color-text-secondary);">HMGMA 아틀라스 투입<br>부품 분류·서열 작업</div>
+      </div>
+      <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px; border-top: 3px solid #3b6d11;">
+        <div style="font-size: 12px; font-weight: 500; color: #3b6d11;">2030~</div>
+        <div style="font-size: 11px; font-weight: 500; color: var(--color-text-primary); margin: 4px 0 2px;">적용 확대</div>
+        <div style="font-size: 10px; color: var(--color-text-secondary);">조립 공정까지 확대<br>CAPA 지속 증대</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom: 1rem;">
+    <div style="font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 0.8rem;">새만금 투자 계획 (총 9조원)</div>
+    <div style="position: relative; height: 200px;"><canvas id="saemangum" role="img" aria-label="새만금 투자 계획 도넛 차트">AI데이터센터 5.8조, 태양광 1.3조, 수전해 1조, 로봇클러스터 0.4조, AI수소시티 0.4조</canvas></div>
+    <div class="legend-row" style="justify-content: center; margin-top: 4px;">
+      <span><span class="legend-dot" style="background:#1a1f2e;"></span>AI 데이터센터 5.8조</span>
+      <span><span class="legend-dot" style="background:#c47a1e;"></span>태양광 1.3조</span>
+      <span><span class="legend-dot" style="background:#ef9f27;"></span>수전해 1조</span>
+      <span><span class="legend-dot" style="background:#5f5e5a;"></span>로봇클러스터 0.4조</span>
+      <span><span class="legend-dot" style="background:#b4b2a9;"></span>AI수소시티 0.4조</span>
+    </div>
+  </div>
+
+  <div class="insight-box">
+    <div class="insight-label">💡 일반 투자자를 위한 쉬운 설명</div>
+    공장에서 일하는 사람을 로봇으로 교체하면 어떻게 될까요? 로봇은 <strong>연간 4,380시간</strong>(2교대)을 일할 수 있는데, 이는 한국 인간 노동자(1,874시간)의 2배 이상입니다. 더 중요한 건 연봉 인상이 없고, 대량 생산하면 가격도 내려간다는 점입니다. 일론 머스크는 100만 대 생산 시 대당 2만 달러 이하로 낮출 수 있다고 했습니다. 현대차는 보스턴다이나믹스(Atlas 로봇), 엔비디아, 구글 딥마인드와 함께 2028년 미국 공장에 로봇을 투입할 계획입니다.
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section">
+  <div class="ch-label"><span class="ch-num">3</span> 투자 전략</div>
+  <div class="ch-heading">모빌리티 테크 기업으로 밸류에이션 재평가</div>
+
+  <div class="card" style="margin-bottom: 1rem; overflow-x: auto;">
+    <div style="font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 0.8rem;">글로벌 피어 밸류에이션 (2026E)</div>
+    <div style="position: relative; height: 220px;"><canvas id="peer" role="img" aria-label="글로벌 자동차 피어 PER 비교 막대 차트">현대차 11.8배, 기아 7.3배, Tesla 210배, Xpeng 적자, 샤오미 21.6배, BYD 20.4배, GM 6.7배</canvas></div>
+    <div class="legend-row" style="margin-top: 4px;">
+      <span><span class="legend-dot" style="background:#c47a1e;"></span>현대차 그룹 (추천)</span>
+      <span><span class="legend-dot" style="background:#5f5e5a;"></span>글로벌 피어</span>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom: 1rem;">
+    <div style="font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 0.6rem;">현대차 목표주가 산출 근거</div>
+    <table class="tbl">
+      <tr><td style="color: var(--color-text-secondary);">2026E EPS</td><td style="text-align:right; font-weight: 500;">53,625원</td></tr>
+      <tr><td style="color: var(--color-text-secondary);">적용 P/E</td><td style="text-align:right; font-weight: 500;">20배 (모빌리티 테크 수준)</td></tr>
+      <tr><td style="color: var(--color-text-secondary);">목표주가</td><td style="text-align:right; font-weight: 500; color: #c47a1e;">1,000,000원</td></tr>
+      <tr><td style="color: var(--color-text-secondary);">현재주가 (26.4.20)</td><td style="text-align:right;">527,000원</td></tr>
+      <tr><td style="color: var(--color-text-secondary);">Upside</td><td style="text-align:right; color: #2a7a3b; font-weight: 500;">+90%</td></tr>
+    </table>
+  </div>
+
+  <div class="insight-box">
+    <div class="insight-label">💡 일반 투자자를 위한 쉬운 설명</div>
+    주식 가격을 결정하는 데는 '몇 년치 이익을 미리 반영하느냐(PER)'가 중요합니다. 현대차는 지금까지 자동차 회사(PER 4~6배)로 평가받았는데, 소프트웨어 기업(PER 20~30배)으로 재평가되면 주가가 크게 오를 수 있습니다. 이는 삼성전자가 단순 가전 제조사에서 반도체 기업으로 평가받기 시작했을 때와 비슷한 논리입니다. <strong>리포트는 PER 20배를 적용해 목표주가 100만원을 제시했습니다.</strong>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section">
+  <div class="ch-label"><span class="ch-num">4</span> 추천주</div>
+  <div class="ch-heading">현대차 그룹 4종목 일제 매수 의견</div>
+
+  <div class="stock-grid">
+    <div class="stock-card" style="border-top: 3px solid #c47a1e;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+        <div>
+          <div class="stock-name">현대차</div>
+          <div class="stock-code">005380 · 현주가 527,000원</div>
+        </div>
+        <span class="buy-badge">BUY ↑</span>
+      </div>
+      <div class="stock-tp">목표 1,000,000원</div>
+      <div style="color: #2a7a3b; font-size: 12px; margin: 2px 0 8px;">Upside +90%</div>
+      <div class="stock-pts">
+        · SDV 페이스카 3Q26 공개<br>
+        · RMAC 로보틱스 PoC 추진<br>
+        · 보스턴다이나믹스 Physical AI 통합
+      </div>
+    </div>
+    <div class="stock-card" style="border-top: 3px solid #185fa5;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+        <div>
+          <div class="stock-name">기아</div>
+          <div class="stock-code">000270 · 현주가 157,400원</div>
+        </div>
+        <span class="buy-badge">BUY ↑</span>
+      </div>
+      <div class="stock-tp">목표 300,000원</div>
+      <div style="color: #2a7a3b; font-size: 12px; margin: 2px 0 8px;">Upside +91%</div>
+      <div class="stock-pts">
+        · SDV 타임라인 현대차와 1년 격차<br>
+        · PBV + 로보틱스 물류 결합<br>
+        · 인도 시장 성장·HEV 믹스 강화
+      </div>
+    </div>
+    <div class="stock-card" style="border-top: 3px solid #3b6d11;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+        <div>
+          <div class="stock-name">현대모비스</div>
+          <div class="stock-code">012330 · 현주가 420,000원</div>
+        </div>
+        <span class="buy-badge">BUY</span>
+      </div>
+      <div class="stock-tp">목표 560,000원</div>
+      <div style="color: #2a7a3b; font-size: 12px; margin: 2px 0 8px;">Upside +33%</div>
+      <div class="stock-pts">
+        · Atlas용 액추에이터·핵심부품 공급<br>
+        · 비핵심 자산 매각 → 포트폴리오 재구축<br>
+        · A/S 고수익 유지
+      </div>
+    </div>
+    <div class="stock-card" style="border-top: 3px solid #854f0b;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+        <div>
+          <div class="stock-name">현대오토에버</div>
+          <div class="stock-code">307950 · 현주가 423,000원</div>
+        </div>
+        <span class="buy-badge">BUY ↑</span>
+      </div>
+      <div class="stock-tp">목표 700,000원</div>
+      <div style="color: #2a7a3b; font-size: 12px; margin: 2px 0 8px;">Upside +66%</div>
+      <div class="stock-pts">
+        · 로봇 관제 시스템 운영 (RMAC)<br>
+        · SDV 미들웨어 전차종 확대<br>
+        · AI 데이터센터 기반 매출 증가
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top: 1rem; overflow-x: auto;">
+    <div style="font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 0.8rem;">4종목 실적 요약 (2026E)</div>
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>종목</th>
+          <th style="text-align:right;">매출 (조원)</th>
+          <th style="text-align:right;">영업이익 (조원)</th>
+          <th style="text-align:right;">OPM</th>
+          <th style="text-align:right;">EPS (원)</th>
+          <th style="text-align:right;">PER</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="hilite">
+          <td>현대차</td>
+          <td style="text-align:right;">189.3</td>
+          <td style="text-align:right;">13.1</td>
+          <td style="text-align:right;">6.9%</td>
+          <td style="text-align:right;">53,625</td>
+          <td style="text-align:right;">9.8x</td>
+        </tr>
+        <tr>
+          <td>기아</td>
+          <td style="text-align:right;">117.6</td>
+          <td style="text-align:right;">10.6</td>
+          <td style="text-align:right;">9.0%</td>
+          <td style="text-align:right;">21,934</td>
+          <td style="text-align:right;">7.2x</td>
+        </tr>
+        <tr>
+          <td>현대모비스</td>
+          <td style="text-align:right;">65.0</td>
+          <td style="text-align:right;">3.6</td>
+          <td style="text-align:right;">5.5%</td>
+          <td style="text-align:right;">47,480</td>
+          <td style="text-align:right;">8.8x</td>
+        </tr>
+        <tr>
+          <td>현대오토에버</td>
+          <td style="text-align:right;">4.8</td>
+          <td style="text-align:right;">0.31</td>
+          <td style="text-align:right;">6.5%</td>
+          <td style="text-align:right;">8,483</td>
+          <td style="text-align:right;">49.9x</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="insight-box">
+    <div class="insight-label">💡 일반 투자자를 위한 쉬운 설명</div>
+    리포트는 현대차 그룹 4개 종목을 모두 매수 추천합니다. 핵심은 <strong>'자동차 회사 → AI·로보틱스 플랫폼 회사'</strong>로의 전환입니다. 현대차·기아는 차량+소프트웨어 플랫폼, 현대모비스는 로봇 부품, 현대오토에버는 로봇 관제·SW를 각각 담당합니다. 현대오토에버의 PER이 50배 수준으로 높아 보이지만, 이는 SDV와 로보틱스 시대의 성장성을 반영한 것입니다. 주의할 점은 <strong>이 리포트는 증권사 투자 의견으로 실제 투자 결과를 보장하지 않습니다.</strong>
+  </div>
+</div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const isDark = matchMedia('(prefers-color-scheme: dark)').matches;
+const textColor = isDark ? '#d0d0d0' : '#555';
+const gridColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.07)';
+
+new Chart(document.getElementById('pie1'), {
+  type: 'doughnut',
+  data: {
+    labels: ['신차 판매', 'A/S·부품', 'S/W·금융'],
+    datasets: [{ data: [75, 15, 10], backgroundColor: ['#1a1f2e', '#5f5e5a', '#b4b2a9'], borderWidth: 0 }]
+  },
+  options: { responsive: true, maintainAspectRatio: false, cutout: '60%', plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ctx.label + ': ' + ctx.parsed + '%' } } } }
+});
+
+new Chart(document.getElementById('pie2'), {
+  type: 'doughnut',
+  data: {
+    labels: ['신차 판매', 'S/W·AI 서비스', '데이터·MaaS', 'A/S·기타'],
+    datasets: [{ data: [45, 35, 15, 5], backgroundColor: ['#1a1f2e', '#c47a1e', '#ef9f27', '#b4b2a9'], borderWidth: 0 }]
+  },
+  options: { responsive: true, maintainAspectRatio: false, cutout: '60%', plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ctx.label + ': ' + ctx.parsed + '%' } } } }
+});
+
+new Chart(document.getElementById('saemangum'), {
+  type: 'doughnut',
+  data: {
+    labels: ['AI 데이터센터 5.8조', '태양광 1.3조', '수전해 1조', '로봇클러스터 0.4조', 'AI수소시티 0.4조'],
+    datasets: [{ data: [5.8, 1.3, 1.0, 0.4, 0.4], backgroundColor: ['#1a1f2e', '#c47a1e', '#ef9f27', '#5f5e5a', '#b4b2a9'], borderWidth: 0 }]
+  },
+  options: { responsive: true, maintainAspectRatio: false, cutout: '55%', plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ctx.label + '원' } } } }
+});
+
+new Chart(document.getElementById('peer'), {
+  type: 'bar',
+  data: {
+    labels: ['현대차', '기아', 'GM', 'Ford', '도요타', '샤오미', 'BYD'],
+    datasets: [{
+      label: '2026E PER (배)',
+      data: [11.8, 7.3, 6.7, 8.5, 11.8, 21.6, 20.4],
+      backgroundColor: ['#c47a1e', '#c47a1e', '#8b9ab5', '#8b9ab5', '#8b9ab5', '#8b9ab5', '#8b9ab5'],
+      borderRadius: 4, borderSkipped: false
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false, indexAxis: 'x',
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => 'PER ' + ctx.parsed.y.toFixed(1) + '배' } } },
+    scales: {
+      x: { ticks: { color: textColor, font: { size: 11 } }, grid: { display: false } },
+      y: { ticks: { color: textColor, font: { size: 11 }, callback: v => v + '배' }, grid: { color: gridColor } }
+    }
+  }
+});
+</script>
